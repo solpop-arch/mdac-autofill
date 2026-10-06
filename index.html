@@ -3,112 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MDAC Autofill</title>
-<style>
-  body { font-family: -apple-system, "Segoe UI", sans-serif; max-width: 680px; margin: 40px auto; padding: 0 16px; line-height: 1.6; color: #202124; background: #fff; }
-  a.bm { display: inline-block; padding: 8px 16px; background: #1a73e8; color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600; cursor: grab; }
-  button { padding: 7px 12px; }
-  code, kbd { background: #f1f3f4; padding: 1px 4px; border-radius: 3px; }
-  .en { color: #5f6368; }
-  h2 { margin-top: 32px; font-size: 1.1em; }
-</style>
+<title>MDAC 매크로 | 말레이시아 입국카드 자동 입력 – MDAC Autofill</title>
+<meta name="description" content="말레이시아 디지털 입국카드(MDAC) 반복 작성을 돕는 무료 자동 입력 매크로입니다. 데스크톱 Chrome 북마클릿으로 여권·연락처·숙소 정보를 저장하세요. 설치 방법, 사용법, 개인정보 삭제 방법을 안내합니다.">
+<link rel="canonical" href="https://solpop-arch.github.io/mdac-autofill/">
+<link rel="alternate" hreflang="ko" href="https://solpop-arch.github.io/mdac-autofill/">
+<link rel="alternate" hreflang="en" href="https://solpop-arch.github.io/mdac-autofill/en/">
+<link rel="alternate" hreflang="x-default" href="https://solpop-arch.github.io/mdac-autofill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDAC Autofill">
+<meta property="og:title" content="MDAC 매크로 | 말레이시아 입국카드 자동 입력 – MDAC Autofill">
+<meta property="og:description" content="말레이시아 디지털 입국카드(MDAC) 반복 작성을 돕는 무료 자동 입력 매크로입니다. 데스크톱 Chrome 북마클릿으로 여권·연락처·숙소 정보를 저장하세요. 설치 방법, 사용법, 개인정보 삭제 방법을 안내합니다.">
+<meta property="og:url" content="https://solpop-arch.github.io/mdac-autofill/">
+<meta property="og:image" content="https://solpop-arch.github.io/mdac-autofill/assets/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDAC Autofill — 말레이시아 입국카드 자동 입력 매크로. 무료 데스크톱 Chrome 북마클릿.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solpop-arch.github.io/mdac-autofill/assets/social-preview.png">
+<meta name="twitter:image:alt" content="MDAC Autofill — 말레이시아 입국카드 자동 입력 매크로. 무료 데스크톱 Chrome 북마클릿.">
+<meta name="twitter:title" content="MDAC 매크로 | 말레이시아 입국카드 자동 입력 – MDAC Autofill">
+<meta name="twitter:description" content="말레이시아 디지털 입국카드(MDAC) 반복 작성을 돕는 무료 자동 입력 매크로입니다. 데스크톱 Chrome 북마클릿으로 여권·연락처·숙소 정보를 저장하세요. 설치 방법, 사용법, 개인정보 삭제 방법을 안내합니다.">
+<meta name="theme-color" content="#1558b0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MDAC Autofill",
+  "url": "https://solpop-arch.github.io/mdac-autofill/",
+  "description": "말레이시아 디지털 입국카드(MDAC) 반복 작성을 돕는 무료 자동 입력 매크로입니다. 데스크톱 Chrome 북마클릿으로 여권·연락처·숙소 정보를 저장하세요. 설치 방법, 사용법, 개인정보 삭제 방법을 안내합니다.",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareRequirements": "Desktop Google Chrome with JavaScript and localStorage enabled",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko",
+  "sameAs": "https://github.com/solpop-arch/mdac-autofill"
+}
+</script>
+<script src="assets/bookmarklet.js" defer></script>
 </head>
 <body>
-<h1>MDAC Autofill</h1>
-<p>말레이시아 디지털 입국카드(MDAC) 기본 정보를 한 번에 채우는 북마클릿입니다. 데스크톱 크롬 기준입니다.<br>
-<span class="en">A bookmarklet that fills your usual details into the Malaysia Digital Arrival Card (MDAC). For desktop Chrome.</span></p>
-
-<p><a class="bm" id="bm" href="#">MDAC 채우기 / Fill MDAC</a> <button id="copy">주소 복사 / Copy URL</button></p>
-
-<h2>설치 / Install</h2>
-<ul>
-  <li>버튼을 북마크바로 끌어다 놓습니다. 북마크바가 안 보이면 <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (윈도우 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>).<br>
-  <span class="en">Drag the button to your bookmarks bar. Show the bar with ⌘/Ctrl+Shift+B.</span></li>
-  <li>끌어 놓기가 안 되면 "주소 복사"를 누르고 새 북마크의 URL 칸에 붙여넣습니다.<br>
-  <span class="en">Or click "Copy URL" and paste it as the URL of a new bookmark.</span></li>
-</ul>
-
-<h2>사용 / Use</h2>
-<ol>
-  <li><a href="https://imigresen-online.imi.gov.my/mdac/main?registerMain">MDAC 등록 페이지</a>에서 처음 한 번은 직접 입력하고 북마크를 누르면 기본값으로 저장됩니다.<br>
-  <span class="en">First time: fill in the <a href="https://imigresen-online.imi.gov.my/mdac/main?registerMain">official form</a> by hand, then click the bookmark to save it.</span></li>
-  <li>다음부터는 페이지를 열고 북마크를 누르면 채워집니다.<br>
-  <span class="en">Next time: open the form and click the bookmark to fill it.</span></li>
-  <li>입국일·출국일·편명, 캡차, 제출은 직접 합니다.<br>
-  <span class="en">Arrival/departure dates, flight number, the captcha and Submit are up to you.</span></li>
-  <li>저장한 값을 바꾸려면 새 값을 입력하고 북마크를 누른 뒤 "취소" → "확인".<br>
-  <span class="en">To update the saved values: enter new ones, click the bookmark, then Cancel → OK.</span></li>
-</ol>
-
-<h2>개인정보 / Privacy</h2>
-<p>입력값은 서버로 보내지 않고 내 크롬의 <code>imigresen-online.imi.gov.my</code> 사이트 저장소(localStorage)에만 남습니다. 사이트 데이터를 지우면 함께 지워집니다. 공식 MDAC 도메인이 아니면 작동하지 않습니다. 코드는 이 페이지 소스에 모두 있습니다.<br>
-<span class="en">Nothing is sent anywhere: values stay in your own Chrome's localStorage for the official MDAC site and are cleared with that site's data. It refuses to run on any other domain. The full code is in this page's source.</span></p>
-
-<script type="text/plain" id="src">
-(async () => {
-  const HOST = 'imigresen-online.imi.gov.my';
-  if (location.hostname !== HOST || !document.forms.permohonan) { alert('MDAC 공식 등록 페이지(' + HOST + ')에서만 작동합니다.\nOnly works on the official MDAC registration page.'); return; }
-  const KEY = 'mdacDefaults';
-  const TEXT = ['name', 'passNo', 'email', 'confirmEmail', 'mobile', 'accommodationAddress1', 'accommodationAddress2'];
-  const DATE = ['dob', 'passExpDte'];
-  /* 순서가 중요하다: 국적을 바꾸면 전화 국가코드 목록을, 주를 바꾸면 도시 목록을 서버에서 다시 불러온다 */
-  const SELECT = ['sex', 'pob', 'nationality', 'region', 'trvlMode', 'embark', 'accommodationStay', 'accommodationState', 'accommodationCity'];
-  const LAST = ['accommodationPostcode'];
-  const byId = (id) => document.getElementById(id);
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const idle = async () => { await sleep(150); for (let i = 0; i < 100 && window.jQuery && jQuery.active > 0; i++) await sleep(100); };
-  const read = () => {
-    const d = {};
-    for (const id of [...TEXT, ...DATE, ...SELECT, ...LAST]) {
-      const el = byId(id);
-      if (el && el.value) d[id] = el.tagName === 'INPUT' && el.classList.contains('uppercase') ? el.value.toUpperCase() : el.value;
-    }
-    return d;
-  };
-  const save = () => {
-    const d = read();
-    if (!d.name || !d.passNo) { alert('이름과 여권번호를 먼저 입력한 뒤 다시 누르세요.\nEnter at least your name and passport number first.'); return; }
-    localStorage.setItem(KEY, JSON.stringify(d));
-    alert('저장했습니다 (' + Object.keys(d).length + '개 칸). 입국일·출국일·편명은 저장하지 않습니다.\nSaved ' + Object.keys(d).length + ' fields. Dates and flight number are not saved.');
-  };
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (!saved) { if (confirm('저장된 기본 정보가 없습니다. 지금 화면에 입력된 값을 저장할까요?\nNo saved details yet. Save what is on the form now?')) save(); return; }
-  if (!confirm('저장된 기본 정보로 채울까요?\n(취소하면 지금 화면 값으로 다시 저장할지 묻습니다)\n\nFill the form with your saved details?\n(Cancel to overwrite them with what is on the form now)')) {
-    if (confirm('지금 화면의 값으로 기본 정보를 덮어쓸까요?\nOverwrite saved details with the current form?')) save();
-    return;
-  }
-  const setText = (id) => {
-    const el = byId(id);
-    if (!el || saved[id] == null) return;
-    el.value = saved[id];
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-  };
-  const missing = [];
-  TEXT.forEach(setText);
-  for (const id of DATE) {
-    if (!saved[id]) continue;
-    const $el = jQuery('#' + id);
-    $el.val(saved[id]);
-    try { $el.datepicker('update', saved[id]); } catch (e) {}
-  }
-  for (const id of SELECT) {
-    const el = byId(id);
-    const v = saved[id];
-    if (!el || !v) continue;
-    if (![...el.options].some((o) => o.value === v)) { missing.push(id); continue; }
-    el.value = v;
-    el.dispatchEvent(new Event('change', { bubbles: true }));
-    await idle();
-  }
-  LAST.forEach(setText);
-  alert('채웠습니다. / Filled.' + (missing.length ? '\n선택지를 못 찾은 칸 / Not found: ' + missing.join(', ') : '') + '\n입국일·출국일·편명, 캡차, 제출은 직접 해 주세요.\nPlease enter the dates and flight number, solve the captcha and submit yourself.');
-})();
-</script>
-<script>
-  const href = 'javascript:' + encodeURIComponent(document.getElementById('src').textContent.trim());
-  document.getElementById('bm').href = href;
-  document.getElementById('copy').onclick = () => navigator.clipboard.writeText(href).then(() => alert('복사했습니다. 새 북마크의 URL 칸에 붙여넣으세요.\nCopied. Paste it as the URL of a new bookmark.'));
-</script>
+<a class="skip-link" href="#main">본문으로 이동</a>
+<nav class="languages" aria-label="언어 선택">
+  <span aria-current="page">한국어</span>
+  <a href="en/" lang="en" hreflang="en">English</a>
+</nav>
+<main id="main">
+<header>
+  <p class="brand" lang="en">MDAC Autofill</p>
+  <h1>말레이시아 입국카드(MDAC) 자동 입력 매크로</h1>
+  <p>말레이시아 디지털 입국카드(MDAC)를 다시 작성할 때, 이름·여권 정보·연락처·숙소 주소를 매번 입력하는 수고를 줄여 보세요. <strong>MDAC Autofill은 자주 쓰는 정보를 저장하고 채워 주는 무료 입력 매크로</strong>입니다.</p>
+  <p>데스크톱 Chrome의 북마크에 저장해 실행하는 <strong>북마클릿</strong> 방식입니다. 별도의 확장 프로그램 설치나 회원가입 없이 사용할 수 있습니다.</p>
+  <p class="note">말레이시아 정부의 공식 서비스가 아닌 개인이 만든 도구입니다. 공식 MDAC 등록 페이지에서 입력을 도와드리며, 내용 확인과 제출은 사용자가 직접 합니다.</p>
+</header>
+<div class="install-box">
+  <div class="actions">
+    <a class="bm" id="bm" href="#install" draggable="true">MDAC 채우기</a>
+    <button id="copy" type="button" disabled>북마크 주소 복사</button>
+  </div>
+  <p>위의 <strong>MDAC 채우기</strong> 버튼을 Chrome 북마크바로 끌어다 놓으세요.</p>
+  <p id="install-status" class="note" role="status" aria-live="polite"></p>
+  <div id="copy-fallback" hidden>
+    <label for="bookmark-url">직접 복사할 북마크 주소</label>
+    <textarea id="bookmark-url" readonly spellcheck="false"></textarea>
+  </div>
+  <noscript><p>북마클릿을 설치하려면 브라우저에서 JavaScript를 허용한 뒤 새로고침해 주세요. 아래 사용 안내는 그대로 읽으실 수 있습니다.</p></noscript>
+</div>
+<nav class="toc" aria-label="페이지 목차">
+  <ul>
+    <li><a href="#install">설치 방법</a></li>
+    <li><a href="#use">사용법</a></li>
+    <li><a href="#fields">자동 입력 항목</a></li>
+    <li><a href="#privacy">개인정보·삭제</a></li>
+    <li><a href="#faq">자주 묻는 질문</a></li>
+  </ul>
+</nav>
+<section id="install" aria-labelledby="install-heading">
+  <h2 id="install-heading">MDAC 자동 입력 매크로 설치 방법</h2>
+  <ol>
+    <li>PC의 Chrome에서 이 페이지를 여세요. 북마크바가 보이지 않으면 Windows에서는 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>, Mac에서는 <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>를 누르세요.</li>
+    <li>위의 <strong>MDAC 채우기</strong> 버튼을 북마크바로 끌어다 놓으세요.</li>
+    <li>끌어다 놓기 어려우면 <strong>북마크 주소 복사</strong>를 누른 뒤, 새 북마크의 URL 칸에 붙여넣고 저장하세요.</li>
+  </ol>
+  <p class="note">북마클릿은 북마크에 작은 JavaScript 프로그램을 저장하는 방식입니다. 설치 후에는 공식 등록 페이지를 열고 북마크바의 MDAC 채우기를 눌러 실행합니다.</p>
+</section>
+<section id="use" aria-labelledby="use-heading">
+  <h2 id="use-heading">말레이시아 디지털 입국카드 자동 입력 사용법</h2>
+  <ol>
+    <li><a href="https://imigresen-online.imi.gov.my/mdac/main?registerMain">말레이시아 정부의 공식 MDAC 등록 페이지</a>를 여세요.</li>
+    <li><strong>처음에는 기본 정보를 직접 입력</strong>한 뒤, 북마크바의 <strong>MDAC 채우기</strong>를 누르세요. 저장할지 묻는 창에서 <strong>확인</strong>을 선택하면 입력한 정보가 저장됩니다. 최소한 이름과 여권번호가 필요합니다.</li>
+    <li>다음 방문부터는 공식 등록 페이지에서 같은 북마크를 누르고 <strong>확인</strong>을 선택하면 저장된 정보가 채워집니다.</li>
+    <li>입국일·출국일·편명을 직접 입력하고, 자동 입력된 정보가 이번 여행에도 맞는지 확인하세요. 캡차를 완료한 뒤 직접 제출하세요.</li>
+  </ol>
+  <h3>저장한 정보를 수정하려면</h3>
+  <p>공식 등록 페이지에서 저장할 정보를 모두 채우거나 수정한 뒤 북마크를 누르세요. “저장된 기본 정보로 채울까요?”에서 <strong>취소</strong>, “지금 화면의 값으로 기본 정보를 덮어쓸까요?”에서 <strong>확인</strong>을 선택하세요. 이때 기존 저장 정보 전체가 현재 폼의 값으로 교체됩니다.</p>
+</section>
+<section id="fields" aria-labelledby="fields-heading">
+  <h2 id="fields-heading">자동 입력되는 정보와 직접 작성할 항목</h2>
+  <table class="fields">
+    <caption>MDAC Autofill의 저장·입력 범위</caption>
+    <thead><tr><th scope="col">구분</th><th scope="col">항목</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">개인·여권 정보</th><td>이름, 여권번호, 생년월일, 여권 만료일, 성별, 출생 국가·지역, 국적</td></tr>
+      <tr><th scope="row">연락처</th><td>이메일, 이메일 확인, 전화 국가·지역 코드, 전화번호</td></tr>
+      <tr><th scope="row">여행·숙소 정보</th><td>교통수단, 직전 출발 국가·지역, 숙소 유형, 주소, 주, 도시, 우편번호</td></tr>
+      <tr><th scope="row">직접 작성·진행</th><td>입국일, 출국일, 편명, 캡차, 최종 제출</td></tr>
+    </tbody>
+  </table>
+  <p>값이 입력되어 있는 항목만 저장합니다. 숙소나 출발지처럼 여행마다 달라질 수 있는 정보는 자동 입력 후 다시 확인해 주세요.</p>
+</section>
+<section id="privacy" aria-labelledby="privacy-heading">
+  <h2 id="privacy-heading">개인정보 저장 위치와 삭제 방법</h2>
+  <p>북마클릿이 저장하는 정보는 사용 중인 Chrome의 공식 MDAC 사이트(<code>imigresen-online.imi.gov.my</code>) 저장소인 <code>localStorage</code>에 남습니다. 이 도구의 별도 서버로 개인정보를 수집하거나 전송하지 않습니다.</p>
+  <p>자동 입력 중에는 공식 사이트의 동작에 따라 국가·도시 등의 선택지를 불러올 수 있으며, 사용자가 신청서를 제출하면 입력한 정보는 공식 MDAC 사이트로 전송됩니다.</p>
+  <p><strong>저장한 정보를 지우려면</strong> Chrome에서 <code>imigresen-online.imi.gov.my</code>의 사이트 데이터를 삭제하세요. 해당 사이트의 다른 저장 데이터도 함께 삭제될 수 있습니다. 북마크만 삭제하는 것으로는 저장된 개인정보가 지워지지 않습니다.</p>
+  <p>이름과 여권번호 등 개인정보가 브라우저에 남으므로 본인만 사용하는 기기에서 이용해 주세요. 북마클릿은 공식 MDAC 도메인의 등록 폼에서만 작동합니다.</p>
+</section>
+<section id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">MDAC 매크로 자주 묻는 질문</h2>
+  <h3>MDAC 매크로와 북마클릿은 무엇이 다른가요?</h3>
+  <p>여기서 매크로는 반복 입력을 줄이는 기능을 뜻하고, 북마클릿은 그 기능을 북마크에서 실행하는 방식을 뜻합니다. MDAC Autofill은 저장한 기본 정보를 폼에 채워 주는 북마클릿 형태의 입력 매크로입니다.</p>
+  <h3>입국카드가 자동으로 제출되나요?</h3>
+  <p>자동 입력까지 도와드립니다. 입국일·출국일·편명 입력, 내용 확인, 캡차와 최종 제출은 사용자가 직접 진행합니다. 제출을 완료했는지는 공식 사이트에서 확인해 주세요.</p>
+  <h3>모바일이나 다른 브라우저에서도 사용할 수 있나요?</h3>
+  <p>현재 사용 안내와 지원 범위는 데스크톱 Chrome입니다. 모바일이나 다른 브라우저에서의 동작은 검증하지 않았습니다.</p>
+  <h3>여러 사람의 정보를 따로 저장할 수 있나요?</h3>
+  <p>현재는 같은 Chrome 프로필의 MDAC 사이트 저장소에 한 사람의 기본 정보만 저장합니다. 다른 사람의 정보를 저장하면 기존 정보가 교체됩니다.</p>
+  <h3>다른 컴퓨터에서도 저장한 정보를 쓸 수 있나요?</h3>
+  <p>저장 정보는 해당 브라우저의 사이트 저장소에 남으며, 이 도구는 기기 간 동기화 기능을 제공하지 않습니다. 다른 컴퓨터나 Chrome 프로필에서는 기본 정보를 다시 입력하고 저장해 주세요.</p>
+  <h3>북마크를 눌렀는데 일부 항목이 채워지지 않아요.</h3>
+  <p>공식 MDAC 등록 페이지가 완전히 열린 뒤 실행해 주세요. 저장된 선택지를 찾지 못하면 해당 항목을 알림으로 표시합니다. 공식 사이트의 폼이 바뀐 경우에는 직접 입력하고 저장 정보를 갱신해 주세요.</p>
+  <h3>무료인가요? 코드는 어디서 볼 수 있나요?</h3>
+  <p>무료로 사용할 수 있으며 회원가입이 필요하지 않습니다. <a href="https://github.com/solpop-arch/mdac-autofill">GitHub 저장소</a>와 <a href="assets/bookmarklet.js">북마클릿 소스 코드</a>에서 동작을 확인하실 수 있습니다.</p>
+</section>
+</main>
+<footer>
+  <p>MDAC Autofill · <a href="https://github.com/solpop-arch/mdac-autofill">소스 코드</a> · <a href="https://github.com/solpop-arch/mdac-autofill/issues">오류 제보</a> · <a href="https://imigresen-online.imi.gov.my/mdac/main">공식 MDAC 안내</a></p>
+  <p>공식 페이지 구조와 모의 서버 응답을 이용해 테스트한 개인 프로젝트입니다. 공식 사이트 변경에 따라 동작이 달라질 수 있습니다. 입국카드 신청 요건과 최신 안내는 공식 사이트에서 확인해 주세요.</p>
+</footer>
 </body>
 </html>

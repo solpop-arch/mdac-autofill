@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDAC Autofill | Malaysia Digital Arrival Card Bookmarklet</title>
+<meta name="description" content="Save and autofill your Malaysia Digital Arrival Card details with a free desktop Chrome bookmarklet. Learn how to install it, use it and delete saved data.">
+<link rel="canonical" href="https://solpop-arch.github.io/mdac-autofill/en/">
+<link rel="alternate" hreflang="ko" href="https://solpop-arch.github.io/mdac-autofill/">
+<link rel="alternate" hreflang="en" href="https://solpop-arch.github.io/mdac-autofill/en/">
+<link rel="alternate" hreflang="x-default" href="https://solpop-arch.github.io/mdac-autofill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDAC Autofill">
+<meta property="og:title" content="MDAC Autofill | Malaysia Digital Arrival Card Bookmarklet">
+<meta property="og:description" content="Save and autofill your Malaysia Digital Arrival Card details with a free desktop Chrome bookmarklet. Learn how to install it, use it and delete saved data.">
+<meta property="og:url" content="https://solpop-arch.github.io/mdac-autofill/en/">
+<meta property="og:image" content="https://solpop-arch.github.io/mdac-autofill/assets/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDAC Autofill — free Malaysia Digital Arrival Card autofill bookmarklet for desktop Chrome.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solpop-arch.github.io/mdac-autofill/assets/social-preview.png">
+<meta name="twitter:image:alt" content="MDAC Autofill — free Malaysia Digital Arrival Card autofill bookmarklet for desktop Chrome.">
+<meta name="twitter:title" content="MDAC Autofill | Malaysia Digital Arrival Card Bookmarklet">
+<meta name="twitter:description" content="Save and autofill your Malaysia Digital Arrival Card details with a free desktop Chrome bookmarklet. Learn how to install it, use it and delete saved data.">
+<meta name="theme-color" content="#1558b0">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MDAC Autofill",
+  "url": "https://solpop-arch.github.io/mdac-autofill/en/",
+  "description": "Save and autofill your Malaysia Digital Arrival Card details with a free desktop Chrome bookmarklet. Learn how to install it, use it and delete saved data.",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareRequirements": "Desktop Google Chrome with JavaScript and localStorage enabled",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "sameAs": "https://github.com/solpop-arch/mdac-autofill"
+}
+</script>
+<script src="../assets/bookmarklet.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="languages" aria-label="Language">
+  <a href="../" lang="ko" hreflang="ko">한국어</a>
+  <span aria-current="page">English</span>
+</nav>
+<main id="main">
+<header>
+  <p class="brand">MDAC Autofill</p>
+  <h1>Malaysia Digital Arrival Card autofill bookmarklet</h1>
+  <p>Save time filling out your Malaysia Digital Arrival Card (MDAC) again. <strong>MDAC Autofill is a free form-filling macro</strong> that saves your usual name, passport details, contact information and accommodation address, then fills them on your next visit.</p>
+  <p>It runs from a bookmark in <strong>desktop Google Chrome</strong>. No browser extension or account is required.</p>
+  <p class="note">This is an independent tool, not an official Malaysian government service. It helps fill the official MDAC form; you review and submit the application yourself.</p>
+</header>
+<div class="install-box">
+  <div class="actions">
+    <a class="bm" id="bm" href="#install" draggable="true">Fill MDAC</a>
+    <button id="copy" type="button" disabled>Copy bookmark URL</button>
+  </div>
+  <p>Drag the <strong>Fill MDAC</strong> button above to your Chrome bookmarks bar.</p>
+  <p id="install-status" class="note" role="status" aria-live="polite"></p>
+  <div id="copy-fallback" hidden>
+    <label for="bookmark-url">Bookmark URL to copy manually</label>
+    <textarea id="bookmark-url" readonly spellcheck="false"></textarea>
+  </div>
+  <noscript><p>Enable JavaScript and reload to install the bookmarklet. You can still read the instructions below.</p></noscript>
+</div>
+<nav class="toc" aria-label="On this page">
+  <ul>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#use">How to use</a></li>
+    <li><a href="#fields">Supported fields</a></li>
+    <li><a href="#privacy">Privacy and deletion</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+<section id="install" aria-labelledby="install-heading">
+  <h2 id="install-heading">How to install the MDAC autofill bookmarklet</h2>
+  <ol>
+    <li>Open this page in desktop Chrome. To show your bookmarks bar, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> on Windows or <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> on Mac.</li>
+    <li>Drag the <strong>Fill MDAC</strong> button above to the bookmarks bar.</li>
+    <li>If dragging does not work, click <strong>Copy bookmark URL</strong>, create a bookmark, and paste the copied address into its URL field.</li>
+  </ol>
+  <p class="note">A bookmarklet is a small JavaScript program saved as a bookmark. Once installed, run it from your bookmarks bar while the official registration form is open.</p>
+</section>
+<section id="use" aria-labelledby="use-heading">
+  <h2 id="use-heading">How to autofill the Malaysia Digital Arrival Card</h2>
+  <ol>
+    <li>Open the <a href="https://imigresen-online.imi.gov.my/mdac/main?registerMain">official Malaysian government MDAC registration form</a>.</li>
+    <li><strong>On your first visit, enter your usual details by hand.</strong> Click the <strong>Fill MDAC</strong> bookmark and confirm to save them. At least your name and passport number are required.</li>
+    <li>On your next visit, open the official form, click the same bookmark and confirm to fill your saved details.</li>
+    <li>Enter your arrival and departure dates and flight number. Check that all filled details apply to this trip, complete the captcha, and submit the application yourself.</li>
+  </ol>
+  <h3>How to update your saved details</h3>
+  <p>Fill in or edit all the details you want to save on the official form, then click the bookmark. Choose <strong>Cancel</strong> when asked to fill the saved details, then <strong>OK</strong> when asked to overwrite them. This replaces the entire saved set with the current form values.</p>
+</section>
+<section id="fields" aria-labelledby="fields-heading">
+  <h2 id="fields-heading">Which MDAC fields are filled automatically?</h2>
+  <table class="fields">
+    <caption>Saved fields and steps you complete yourself</caption>
+    <thead><tr><th scope="col">Category</th><th scope="col">Fields</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Personal and passport details</th><td>Name, passport number, date of birth, passport expiry date, sex, country or region of birth, nationality</td></tr>
+      <tr><th scope="row">Contact details</th><td>Email, email confirmation, phone country or region code, phone number</td></tr>
+      <tr><th scope="row">Travel and accommodation</th><td>Travel mode, last country or region of embarkation, accommodation type, address, state, city, postcode</td></tr>
+      <tr><th scope="row">Complete yourself</th><td>Arrival date, departure date, flight number, captcha, final submission</td></tr>
+    </tbody>
+  </table>
+  <p>Only fields with a value are saved. Check details that may change between trips, such as your accommodation and place of embarkation, after autofilling.</p>
+</section>
+<section id="privacy" aria-labelledby="privacy-heading">
+  <h2 id="privacy-heading">Where your details are stored and how to delete them</h2>
+  <p>The bookmarklet saves details in your current Chrome browser's <code>localStorage</code> for the official MDAC site, <code>imigresen-online.imi.gov.my</code>. This tool does not collect or send personal information to a separate server.</p>
+  <p>The official form may load options such as countries and cities while it is being filled. When you submit the application, its contents are sent to the official MDAC site.</p>
+  <p><strong>To delete saved details,</strong> clear Chrome's site data for <code>imigresen-online.imi.gov.my</code>. This may also remove other data stored by that site. Deleting the bookmark alone does not erase your saved personal information.</p>
+  <p>Use a device you do not share with others, as details including your name and passport number remain in the browser. The bookmarklet only runs on the registration form on the official MDAC domain.</p>
+</section>
+<section id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">MDAC Autofill frequently asked questions</h2>
+  <h3>Is this a macro or a bookmarklet?</h3>
+  <p>Both terms describe this tool. The macro reduces repetitive form entry, and the bookmarklet is how you run it from your browser. It fills saved details into the MDAC form.</p>
+  <h3>Does it submit the arrival card automatically?</h3>
+  <p>It helps fill the form. You enter travel dates and your flight number, review the details, complete the captcha and submit the application. Check the official site to confirm that your submission is complete.</p>
+  <h3>Does it work on mobile or in other browsers?</h3>
+  <p>The current instructions and support cover desktop Chrome. Mobile devices and other browsers have not been verified.</p>
+  <h3>Can I save separate profiles for several travelers?</h3>
+  <p>Currently, one person's details are saved in the MDAC site storage of each Chrome profile. Saving another person's details replaces the previous set.</p>
+  <h3>Will my details be available on another computer?</h3>
+  <p>Details stay in that browser's site storage. The tool does not sync them between devices. Enter and save your usual details again on another computer or Chrome profile.</p>
+  <h3>Why are some fields not being filled?</h3>
+  <p>Wait for the official registration form to finish loading before running the bookmarklet. If a saved option cannot be found, an alert lists the affected field. If the official form has changed, fill it in manually and update your saved details.</p>
+  <h3>Is it free, and can I inspect the code?</h3>
+  <p>It is free to use and requires no account. You can inspect the <a href="https://github.com/solpop-arch/mdac-autofill">GitHub repository</a> or the <a href="../assets/bookmarklet.js">bookmarklet source code</a>.</p>
+</section>
+</main>
+<footer>
+  <p>MDAC Autofill · <a href="https://github.com/solpop-arch/mdac-autofill">Source code</a> · <a href="https://github.com/solpop-arch/mdac-autofill/issues">Report an issue</a> · <a href="https://imigresen-online.imi.gov.my/mdac/main">Official MDAC information</a></p>
+  <p>This independent project was tested using the official page structure and simulated server responses. Changes to the official site may affect it. Check the official site for current arrival card requirements and instructions.</p>
+</footer>
+</body>
+</html>
