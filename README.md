@@ -21,6 +21,8 @@ This is an independent project, not an official Malaysian government service. Yo
 3. 다음부터는 등록 페이지에서 북마크를 누르고 확인하면 저장한 정보가 채워집니다.
 4. 입국일·출국일·편명은 매번 직접 입력합니다. 내용을 확인한 뒤 캡차를 풀고 제출합니다.
 
+등록 페이지가 아닌 웹페이지에서 북마크를 누르면 등록 페이지로 이동할지 묻습니다. 확인을 누르고 등록 페이지가 열린 뒤 북마크를 한 번 더 눌러야 저장이나 자동 입력이 시작됩니다. 새 탭 화면에서는 작동하지 않습니다. 이동할지 묻지 않고 "공식 등록 페이지에서만 작동합니다"라고만 뜨면 예전 북마크이므로 지우고 다시 설치합니다.
+
 저장한 정보를 바꾸려면 폼에 저장할 정보를 모두 채우거나 수정하고 북마크를 누른 뒤 **취소 → 확인**을 선택합니다. 기존 저장 정보 전체가 현재 폼의 값으로 교체됩니다. 같은 Chrome 프로필에는 한 사람의 정보만 저장하며, 기기 간 동기화는 제공하지 않습니다.
 
 ## Install and use
@@ -30,15 +32,17 @@ This is an independent project, not an official Malaysian government service. Yo
 3. On later visits, click the bookmark and confirm to fill the form with your saved details.
 4. Enter arrival/departure dates and your flight number each time. Review the form, complete the captcha, and submit it yourself.
 
+If you click the bookmark on a web page other than the registration form, it asks whether to take you there. Choose OK, then click the bookmark once more after the form opens to save or fill your details. It does not work on the New Tab page. If you only see "Only works on the official MDAC registration page" without being asked, your bookmark is an old version: delete it and install it again.
+
 To update saved details, fill in or edit all the details you want to save, click the bookmark, then choose **Cancel → OK**. This replaces the entire saved set with the current form values. One person's details are stored per Chrome profile, with no device synchronization.
 
 ## 개인정보 / Privacy
 
-저장한 정보는 Chrome의 공식 MDAC 사이트(`imigresen-online.imi.gov.my`) 저장소(localStorage)에 남습니다. 이 도구의 별도 서버로 개인정보를 수집하거나 전송하지 않습니다. 자동 입력 중 공식 폼이 선택지를 불러올 수 있으며, 신청서를 제출하면 입력한 정보는 공식 MDAC 사이트로 전송됩니다. 북마클릿은 공식 MDAC 도메인의 등록 폼에서만 작동합니다.
+저장한 정보는 Chrome의 공식 MDAC 사이트(`imigresen-online.imi.gov.my`) 저장소(localStorage)에 남습니다. 이 도구의 별도 서버로 개인정보를 수집하거나 전송하지 않습니다. 자동 입력 중 공식 폼이 선택지를 불러올 수 있으며, 신청서를 제출하면 입력한 정보는 공식 MDAC 사이트로 전송됩니다. 북마클릿의 저장과 자동 입력은 공식 MDAC 도메인의 등록 폼에서만 작동하며, 다른 페이지에서는 등록 페이지로 이동할지만 묻습니다.
 
 저장한 정보를 삭제하려면 해당 도메인의 Chrome 사이트 데이터를 지우세요. 해당 사이트의 다른 데이터도 함께 지워질 수 있습니다. 북마크 삭제만으로는 저장된 개인정보가 지워지지 않습니다. 개인정보가 브라우저에 남으므로 본인만 사용하는 기기에서 이용해 주세요.
 
-Saved details stay in Chrome’s localStorage for the official MDAC site (`imigresen-online.imi.gov.my`). This tool does not collect or send personal information to a separate server. The official form may load options during autofill, and submitting the application sends its contents to the official MDAC site. The bookmarklet only runs on that site's registration form.
+Saved details stay in Chrome’s localStorage for the official MDAC site (`imigresen-online.imi.gov.my`). This tool does not collect or send personal information to a separate server. The official form may load options during autofill, and submitting the application sends its contents to the official MDAC site. The bookmarklet saves and fills details only on that site's registration form. On other pages, it only asks whether to take you there.
 
 Clear Chrome's site data for that domain to delete saved details; other data stored by the site may also be removed. Deleting the bookmark alone does not erase your saved personal information. Use a device you do not share with others.
 

@@ -93,7 +93,7 @@
 <section id="use" aria-labelledby="use-heading">
   <h2 id="use-heading">How to autofill the Malaysia Digital Arrival Card</h2>
   <ol>
-    <li>Open the <a href="https://imigresen-online.imi.gov.my/mdac/main?registerMain">official Malaysian government MDAC registration form</a>.</li>
+    <li>Open the <a href="https://imigresen-online.imi.gov.my/mdac/main?registerMain">official Malaysian government MDAC registration form</a>. You can also click the bookmark on another web page: choose <strong>OK</strong> when asked to go to the form, then <strong>click the bookmark once more</strong> after it opens to save or fill your details. The bookmark does not work on the New Tab page.</li>
     <li><strong>On your first visit, enter your usual details by hand.</strong> Click the <strong>Fill MDAC</strong> bookmark and confirm to save them. At least your name and passport number are required.</li>
     <li>On your next visit, open the official form, click the same bookmark and confirm to fill your saved details.</li>
     <li>Enter your arrival and departure dates and flight number. Check that all filled details apply to this trip, complete the captcha, and submit the application yourself.</li>
@@ -120,7 +120,7 @@
   <p>The bookmarklet saves details in your current Chrome browser's <code>localStorage</code> for the official MDAC site, <code>imigresen-online.imi.gov.my</code>. This tool does not collect or send personal information to a separate server.</p>
   <p>The official form may load options such as countries and cities while it is being filled. When you submit the application, its contents are sent to the official MDAC site.</p>
   <p><strong>To delete saved details,</strong> clear Chrome's site data for <code>imigresen-online.imi.gov.my</code>. This may also remove other data stored by that site. Deleting the bookmark alone does not erase your saved personal information.</p>
-  <p>Use a device you do not share with others, as details including your name and passport number remain in the browser. The bookmarklet only runs on the registration form on the official MDAC domain.</p>
+  <p>Use a device you do not share with others, as details including your name and passport number remain in the browser. The bookmarklet saves and fills details only on the registration form on the official MDAC domain. On other pages, it only asks whether to take you there.</p>
 </section>
 <section id="faq" aria-labelledby="faq-heading">
   <h2 id="faq-heading">MDAC Autofill frequently asked questions</h2>
@@ -136,6 +136,8 @@
   <p>Details stay in that browser's site storage. The tool does not sync them between devices. Enter and save your usual details again on another computer or Chrome profile.</p>
   <h3>Why are some fields not being filled?</h3>
   <p>Wait for the official registration form to finish loading before running the bookmarklet. If a saved option cannot be found, an alert lists the affected field. If the official form has changed, fill it in manually and update your saved details.</p>
+  <h3>Why was I not asked to go to the form?</h3>
+  <p>If you only see “Only works on the official MDAC registration page”, your bookmark is an old version. Reload this page, delete the old bookmark and install it again; your saved details remain. If nothing happens at all, you may be on the New Tab page or another internal Chrome screen, so click it on a normal web page.</p>
   <h3>Is it free, and can I inspect the code?</h3>
   <p>It is free to use and requires no account. You can inspect the <a href="https://github.com/solpop-arch/mdac-autofill">GitHub repository</a> or the <a href="../assets/bookmarklet.js">bookmarklet source code</a>.</p>
 </section>

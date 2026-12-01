@@ -2,7 +2,10 @@
   'use strict';
   const run = async () => {
   const HOST = 'imigresen-online.imi.gov.my';
-  if (location.hostname !== HOST || !document.forms.permohonan) { alert('MDAC 공식 등록 페이지(' + HOST + ')에서만 작동합니다.\nOnly works on the official MDAC registration page.'); return; }
+  if (location.hostname !== HOST || !document.forms.permohonan) {
+    if (confirm('MDAC 공식 등록 페이지가 아닙니다. 그쪽으로 이동할까요?\n이동한 뒤 북마크를 다시 눌러 주세요.\n\nThis is not the official MDAC registration page. Go there now?\nClick the bookmark again after it loads.')) location.href = 'https://' + HOST + '/mdac/main?registerMain';
+    return;
+  }
   const KEY = 'mdacDefaults';
   const TEXT = ['name', 'passNo', 'email', 'confirmEmail', 'mobile', 'accommodationAddress1', 'accommodationAddress2'];
   const DATE = ['dob', 'passExpDte'];
